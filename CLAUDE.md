@@ -194,8 +194,9 @@ fields named `key`, `psw` or `password` never reach the output.
   nightly `fuzz.yml` workflow runs `FUZZ_SEED=random FUZZ_RUNS_FACTOR=100`
   and opens/updates a "Nightly fuzz failure" issue with the seed. Replay with
   `FUZZ_SEED=<seed> npx jest test/fuzz.spec.js`.
-- Coverage floors in `jest.config.js` sit just below the actual numbers
-  (≈99.8% lines): new code needs tests or `npm run test:coverage` fails.
+- `npm run test:coverage` fails below the floors in `jest.config.js` (97%
+  lines, statements and functions; 90% branches). A small untested change can
+  still pass, so check that new code is covered.
 - Specs mock `dgram` with `test/support/socket-mock.js`. Capture only the
   `'message'` listener (`on: (event, cb) => event === 'message' && …`) — the
   client registers an `'error'` listener too.
